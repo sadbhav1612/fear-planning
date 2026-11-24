@@ -1,0 +1,35 @@
+# Q2-Q3 on SplitSFork2, env v6 (2026-11-04): the paper's fork campaigns
+# redone in the v6 env (one-way gates, body-rate penalty 0.001, upright 0),
+# shortcut width 0.5 m (round-two width pilot 627873, f6b_*u0; see below).
+#   sk6_w05   drawn-route fear-critic skill with long-horizon heads (the
+#             planner's skill; routes drawn with p 0.5)
+#   e2e6_w05  the same learner in FREE fork mode: chooses its route itself
+#             (end-to-end baseline, unpaired vs the planner)
+# Width pilot (eval_planner fixed:0 vs fixed:1, 50 x 60 s, seed 0), section
+# crash per visit at strength 0.3, standard vs shortcut:
+#   0.8 m: 13.2 vs 3.8 %, 1.7 vs 0.5 %   (shortcut safer: fails)
+#   0.6 m:  4.3 vs 1.8 %, 3.9 vs 2.5 %   (shortcut safer: fails)
+#   0.5 m:  2.5 vs 4.4 %, 3.0 vs 7.2 %   (standard safer in both seeds)
+# FRESH seeds 2-11 (pilot seeds 0-1), as the earlier campaigns.
+# 20 cells = 7 packed tasks (--array=0-6). Results: pack_results.sh sk6 / e2e6
+# tag         arm     algo  seed  [extra args]
+sk6_w05       aware   fear  2     --cfg chaser/configs/chaser_splits_fork_v6.yaml --set track.fork_route_p=0.5 track.fork_width=[0.0,0.5] --hazard_gamma 0.98 --crash_gamma 0.995 --long_gamma 0.998
+sk6_w05       aware   fear  3     --cfg chaser/configs/chaser_splits_fork_v6.yaml --set track.fork_route_p=0.5 track.fork_width=[0.0,0.5] --hazard_gamma 0.98 --crash_gamma 0.995 --long_gamma 0.998
+sk6_w05       aware   fear  4     --cfg chaser/configs/chaser_splits_fork_v6.yaml --set track.fork_route_p=0.5 track.fork_width=[0.0,0.5] --hazard_gamma 0.98 --crash_gamma 0.995 --long_gamma 0.998
+sk6_w05       aware   fear  5     --cfg chaser/configs/chaser_splits_fork_v6.yaml --set track.fork_route_p=0.5 track.fork_width=[0.0,0.5] --hazard_gamma 0.98 --crash_gamma 0.995 --long_gamma 0.998
+sk6_w05       aware   fear  6     --cfg chaser/configs/chaser_splits_fork_v6.yaml --set track.fork_route_p=0.5 track.fork_width=[0.0,0.5] --hazard_gamma 0.98 --crash_gamma 0.995 --long_gamma 0.998
+sk6_w05       aware   fear  7     --cfg chaser/configs/chaser_splits_fork_v6.yaml --set track.fork_route_p=0.5 track.fork_width=[0.0,0.5] --hazard_gamma 0.98 --crash_gamma 0.995 --long_gamma 0.998
+sk6_w05       aware   fear  8     --cfg chaser/configs/chaser_splits_fork_v6.yaml --set track.fork_route_p=0.5 track.fork_width=[0.0,0.5] --hazard_gamma 0.98 --crash_gamma 0.995 --long_gamma 0.998
+sk6_w05       aware   fear  9     --cfg chaser/configs/chaser_splits_fork_v6.yaml --set track.fork_route_p=0.5 track.fork_width=[0.0,0.5] --hazard_gamma 0.98 --crash_gamma 0.995 --long_gamma 0.998
+sk6_w05       aware   fear  10    --cfg chaser/configs/chaser_splits_fork_v6.yaml --set track.fork_route_p=0.5 track.fork_width=[0.0,0.5] --hazard_gamma 0.98 --crash_gamma 0.995 --long_gamma 0.998
+sk6_w05       aware   fear  11    --cfg chaser/configs/chaser_splits_fork_v6.yaml --set track.fork_route_p=0.5 track.fork_width=[0.0,0.5] --hazard_gamma 0.98 --crash_gamma 0.995 --long_gamma 0.998
+e2e6_w05      aware   fear  2     --cfg chaser/configs/chaser_splits_fork_v6.yaml --set track.fork_width=[0.0,0.5] --hazard_gamma 0.98 --crash_gamma 0.995 --long_gamma 0.998
+e2e6_w05      aware   fear  3     --cfg chaser/configs/chaser_splits_fork_v6.yaml --set track.fork_width=[0.0,0.5] --hazard_gamma 0.98 --crash_gamma 0.995 --long_gamma 0.998
+e2e6_w05      aware   fear  4     --cfg chaser/configs/chaser_splits_fork_v6.yaml --set track.fork_width=[0.0,0.5] --hazard_gamma 0.98 --crash_gamma 0.995 --long_gamma 0.998
+e2e6_w05      aware   fear  5     --cfg chaser/configs/chaser_splits_fork_v6.yaml --set track.fork_width=[0.0,0.5] --hazard_gamma 0.98 --crash_gamma 0.995 --long_gamma 0.998
+e2e6_w05      aware   fear  6     --cfg chaser/configs/chaser_splits_fork_v6.yaml --set track.fork_width=[0.0,0.5] --hazard_gamma 0.98 --crash_gamma 0.995 --long_gamma 0.998
+e2e6_w05      aware   fear  7     --cfg chaser/configs/chaser_splits_fork_v6.yaml --set track.fork_width=[0.0,0.5] --hazard_gamma 0.98 --crash_gamma 0.995 --long_gamma 0.998
+e2e6_w05      aware   fear  8     --cfg chaser/configs/chaser_splits_fork_v6.yaml --set track.fork_width=[0.0,0.5] --hazard_gamma 0.98 --crash_gamma 0.995 --long_gamma 0.998
+e2e6_w05      aware   fear  9     --cfg chaser/configs/chaser_splits_fork_v6.yaml --set track.fork_width=[0.0,0.5] --hazard_gamma 0.98 --crash_gamma 0.995 --long_gamma 0.998
+e2e6_w05      aware   fear  10    --cfg chaser/configs/chaser_splits_fork_v6.yaml --set track.fork_width=[0.0,0.5] --hazard_gamma 0.98 --crash_gamma 0.995 --long_gamma 0.998
+e2e6_w05      aware   fear  11    --cfg chaser/configs/chaser_splits_fork_v6.yaml --set track.fork_width=[0.0,0.5] --hazard_gamma 0.98 --crash_gamma 0.995 --long_gamma 0.998

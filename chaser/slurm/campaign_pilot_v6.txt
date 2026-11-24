@@ -1,0 +1,41 @@
+# v6 pilot (2026-10-30): the two choices the v6 env needs before the full
+# campaigns, on pilot seeds 0-1 (the reported seeds will be fresh).
+#
+# A) Body-rate penalty, plain Split-S (chaser_v6.yaml: v5 + one-way gates),
+#    PPO aware (the Q1 reference arm), omega_coeff 0 / 0.0001 / 0.0003 / 0.001
+#    (penalty -omega_coeff |w_B|^2 per step; v5 racers: |w_B| ~16 rad/s median,
+#    upside down 28% of the time). Pre-declared choice (scripts/flight_stats.py):
+#    the LARGEST omega_coeff whose racers, mean over the 2 seeds, keep gates/s
+#    at chaser strength 0.3 within 5% of omega_coeff 0's and a crashed share at
+#    most 5 points above it. omega_coeff 0 is also the one-way-gates control.
+# B) Shortcut width on SplitSFork2 (chaser_splits_fork_v6.yaml; layout B), the
+#    drawn-route skill (fear critic + long heads, as the reported skills), at
+#    the two middle penalties (B runs alongside A to save a round; if A picks
+#    0 or 0.001, B is rerun at that value). Choice as for the paper's v5
+#    width: the widest of {0.8, 0.6, 0.5} m at which, in every pilot seed, the
+#    standard route is the safer one under a weak chaser (eval_planner fixed:0
+#    vs fixed:1 at strength 0.3) and the skill learns both routes; the gap
+#    rule's threshold is retuned on these seeds.
+#
+# 20 cells = 7 packed tasks (--array=0-6). Results: pack_results.sh p6 and f6.
+# tag        arm    algo  seed  [extra args]
+p6_b0        aware  ppo   0     --cfg chaser/configs/chaser_v6.yaml --set rl.omega_coeff=0.0
+p6_b0        aware  ppo   1     --cfg chaser/configs/chaser_v6.yaml --set rl.omega_coeff=0.0
+p6_b1        aware  ppo   0     --cfg chaser/configs/chaser_v6.yaml --set rl.omega_coeff=0.0001
+p6_b1        aware  ppo   1     --cfg chaser/configs/chaser_v6.yaml --set rl.omega_coeff=0.0001
+p6_b3        aware  ppo   0     --cfg chaser/configs/chaser_v6.yaml --set rl.omega_coeff=0.0003
+p6_b3        aware  ppo   1     --cfg chaser/configs/chaser_v6.yaml --set rl.omega_coeff=0.0003
+p6_b10       aware  ppo   0     --cfg chaser/configs/chaser_v6.yaml --set rl.omega_coeff=0.001
+p6_b10       aware  ppo   1     --cfg chaser/configs/chaser_v6.yaml --set rl.omega_coeff=0.001
+f6_w08b1     aware  fear  0     --cfg chaser/configs/chaser_splits_fork_v6.yaml --set track.fork_route_p=0.5 track.fork_width=[0.0,0.8] rl.omega_coeff=0.0001 --hazard_gamma 0.98 --crash_gamma 0.995 --long_gamma 0.998
+f6_w08b1     aware  fear  1     --cfg chaser/configs/chaser_splits_fork_v6.yaml --set track.fork_route_p=0.5 track.fork_width=[0.0,0.8] rl.omega_coeff=0.0001 --hazard_gamma 0.98 --crash_gamma 0.995 --long_gamma 0.998
+f6_w06b1     aware  fear  0     --cfg chaser/configs/chaser_splits_fork_v6.yaml --set track.fork_route_p=0.5 track.fork_width=[0.0,0.6] rl.omega_coeff=0.0001 --hazard_gamma 0.98 --crash_gamma 0.995 --long_gamma 0.998
+f6_w06b1     aware  fear  1     --cfg chaser/configs/chaser_splits_fork_v6.yaml --set track.fork_route_p=0.5 track.fork_width=[0.0,0.6] rl.omega_coeff=0.0001 --hazard_gamma 0.98 --crash_gamma 0.995 --long_gamma 0.998
+f6_w05b1     aware  fear  0     --cfg chaser/configs/chaser_splits_fork_v6.yaml --set track.fork_route_p=0.5 track.fork_width=[0.0,0.5] rl.omega_coeff=0.0001 --hazard_gamma 0.98 --crash_gamma 0.995 --long_gamma 0.998
+f6_w05b1     aware  fear  1     --cfg chaser/configs/chaser_splits_fork_v6.yaml --set track.fork_route_p=0.5 track.fork_width=[0.0,0.5] rl.omega_coeff=0.0001 --hazard_gamma 0.98 --crash_gamma 0.995 --long_gamma 0.998
+f6_w08b3     aware  fear  0     --cfg chaser/configs/chaser_splits_fork_v6.yaml --set track.fork_route_p=0.5 track.fork_width=[0.0,0.8] rl.omega_coeff=0.0003 --hazard_gamma 0.98 --crash_gamma 0.995 --long_gamma 0.998
+f6_w08b3     aware  fear  1     --cfg chaser/configs/chaser_splits_fork_v6.yaml --set track.fork_route_p=0.5 track.fork_width=[0.0,0.8] rl.omega_coeff=0.0003 --hazard_gamma 0.98 --crash_gamma 0.995 --long_gamma 0.998
+f6_w06b3     aware  fear  0     --cfg chaser/configs/chaser_splits_fork_v6.yaml --set track.fork_route_p=0.5 track.fork_width=[0.0,0.6] rl.omega_coeff=0.0003 --hazard_gamma 0.98 --crash_gamma 0.995 --long_gamma 0.998
+f6_w06b3     aware  fear  1     --cfg chaser/configs/chaser_splits_fork_v6.yaml --set track.fork_route_p=0.5 track.fork_width=[0.0,0.6] rl.omega_coeff=0.0003 --hazard_gamma 0.98 --crash_gamma 0.995 --long_gamma 0.998
+f6_w05b3     aware  fear  0     --cfg chaser/configs/chaser_splits_fork_v6.yaml --set track.fork_route_p=0.5 track.fork_width=[0.0,0.5] rl.omega_coeff=0.0003 --hazard_gamma 0.98 --crash_gamma 0.995 --long_gamma 0.998
+f6_w05b3     aware  fear  1     --cfg chaser/configs/chaser_splits_fork_v6.yaml --set track.fork_route_p=0.5 track.fork_width=[0.0,0.5] rl.omega_coeff=0.0003 --hazard_gamma 0.98 --crash_gamma 0.995 --long_gamma 0.998

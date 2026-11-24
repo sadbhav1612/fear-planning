@@ -1,0 +1,104 @@
+{
+  "args": {
+    "run_dir": "chaser/saved/q1_splits_blind_s2_2026-11-07-02-44-39_46992",
+    "strengths": [
+      0.3,
+      1.2,
+      1.4,
+      1.6,
+      1.8,
+      2.0,
+      2.2,
+      2.6
+    ],
+    "mode": "start",
+    "gap": 6.0,
+    "release": 0.5,
+    "n": 50,
+    "seconds": 30.0,
+    "seed": 0,
+    "deterministic": 0,
+    "catch": 1,
+    "leash": [
+      2.0,
+      4.0,
+      6.0,
+      9.0,
+      12.0,
+      18.0
+    ],
+    "hazard_gamma": 0.995
+  },
+  "rows": [
+    {
+      "leash": 2.0,
+      "attempts": 100,
+      "crash_prob": 0.01,
+      "speed_mean": 28.979835357666015,
+      "crash_30s": 0.02,
+      "gates_per_s": 1.7344521284082637,
+      "outcomes": {
+        "gate_crash": 1,
+        "ground": 49
+      }
+    },
+    {
+      "leash": 4.0,
+      "attempts": 100,
+      "crash_prob": 0.01,
+      "speed_mean": 28.833170261383056,
+      "crash_30s": 0.02,
+      "gates_per_s": 1.7285207416421076,
+      "outcomes": {
+        "gate_crash": 1,
+        "ground": 49
+      }
+    },
+    {
+      "leash": 6.0,
+      "attempts": 100,
+      "crash_prob": 0.0,
+      "speed_mean": 28.86283224105835,
+      "crash_30s": 0.0,
+      "gates_per_s": 1.7528268303130647,
+      "outcomes": {
+        "ground": 50
+      }
+    },
+    {
+      "leash": 9.0,
+      "attempts": 100,
+      "crash_prob": 0.0,
+      "speed_mean": 28.851358013153074,
+      "crash_30s": 0.0,
+      "gates_per_s": 1.7494762822256746,
+      "outcomes": {
+        "ground": 50
+      }
+    },
+    {
+      "leash": 12.0,
+      "attempts": 99,
+      "crash_prob": 0.010101010101010102,
+      "speed_mean": 28.73261216674188,
+      "crash_30s": 0.02,
+      "gates_per_s": 1.7110390616512001,
+      "outcomes": {
+        "gate_crash": 1,
+        "ground": 49
+      }
+    },
+    {
+      "leash": 18.0,
+      "attempts": 100,
+      "crash_prob": 0.01,
+      "speed_mean": 28.9333713722229,
+      "crash_30s": 0.02,
+      "gates_per_s": 1.7428838177770063,
+      "outcomes": {
+        "gate_crash": 1,
+        "ground": 49
+      }
+    }
+  ]
+}

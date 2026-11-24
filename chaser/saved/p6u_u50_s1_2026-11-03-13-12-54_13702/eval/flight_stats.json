@@ -1,0 +1,45 @@
+{
+ "args": {
+  "runs": [
+   "chaser/saved/p6u_u15_s0_2026-11-03-13-05-24_3863",
+   "chaser/saved/p6u_u15_s1_2026-11-03-13-12-54_13660",
+   "chaser/saved/p6u_u50_s0_2026-11-03-13-12-54_13679",
+   "chaser/saved/p6u_u50_s1_2026-11-03-13-12-54_13702",
+   "chaser/saved/p6u_u5_s0_2026-11-03-13-05-24_3821",
+   "chaser/saved/p6u_u5_s1_2026-11-03-13-05-24_3840",
+   "chaser/saved/p6_b10_s0_2026-11-01-04-22-25_7572",
+   "chaser/saved/p6_b10_s1_2026-11-01-04-22-25_7576"
+  ],
+  "strengths": [
+   0.3,
+   1.4
+  ],
+  "n": 50,
+  "seconds": 30.0,
+  "gap": 6.0,
+  "release": 0.5,
+  "seed": 3000
+ },
+ "rows": [
+  {
+   "strength": 0.3,
+   "inverted": 0.17178632969557725,
+   "rate_median_deg": 347.4126281738281,
+   "rate_p95_deg": 755.9383881426207,
+   "gates_per_s": 1.1361812226284702,
+   "crashed": 0.76,
+   "tagged": 0.0,
+   "time_alive": 17.41
+  },
+  {
+   "strength": 1.4,
+   "inverted": 0.18509905774341628,
+   "rate_median_deg": 354.3410339355469,
+   "rate_p95_deg": 779.7436300644133,
+   "gates_per_s": 1.1417472811066722,
+   "crashed": 0.7,
+   "tagged": 0.3,
+   "time_alive": 13.2448
+  }
+ ]
+}

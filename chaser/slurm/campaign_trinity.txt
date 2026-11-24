@@ -1,0 +1,32 @@
+# Trinity (2026-11-02): our short track combining the three standard tracks
+# (Split-S, Infinity, Ellipse) in one 58 m lap: from above a figure-8 with an
+# over-under crossing, the right lobe an ellipse arc (Gates 1-3), the left
+# lobe ending in a Split-S (Gate5 stacked over Gate6). chaser_trinity_v6.yaml
+# = the v6 env (one-way gates, body-rate penalty 0.001 from the v6 pilot,
+# upright penalty fixed at 0: the Split-S is flown upside down) on
+# tracks/Trinity_train.yaml (7 gates, 10 hidden gates; chaser/render/
+# trinity_track.py). Waits on no pilot.
+# Arms: PPO aware (the reference) and our fear critic (as Q1's fearS:
+# hazard_gamma 0.98, crash_gamma 0.995), seeds 0-9 fixed a priori.
+# 20 cells = 7 packed tasks (--array=0-6). Results: pack_results.sh tri
+# tag                arm      algo  seed  [extra args]
+tri_aware          aware    ppo   0     --cfg chaser/configs/chaser_trinity_v6.yaml
+tri_aware          aware    ppo   1     --cfg chaser/configs/chaser_trinity_v6.yaml
+tri_aware          aware    ppo   2     --cfg chaser/configs/chaser_trinity_v6.yaml
+tri_aware          aware    ppo   3     --cfg chaser/configs/chaser_trinity_v6.yaml
+tri_aware          aware    ppo   4     --cfg chaser/configs/chaser_trinity_v6.yaml
+tri_aware          aware    ppo   5     --cfg chaser/configs/chaser_trinity_v6.yaml
+tri_aware          aware    ppo   6     --cfg chaser/configs/chaser_trinity_v6.yaml
+tri_aware          aware    ppo   7     --cfg chaser/configs/chaser_trinity_v6.yaml
+tri_aware          aware    ppo   8     --cfg chaser/configs/chaser_trinity_v6.yaml
+tri_aware          aware    ppo   9     --cfg chaser/configs/chaser_trinity_v6.yaml
+tri_fearS          aware    fear  0     --cfg chaser/configs/chaser_trinity_v6.yaml --hazard_gamma 0.98 --crash_gamma 0.995
+tri_fearS          aware    fear  1     --cfg chaser/configs/chaser_trinity_v6.yaml --hazard_gamma 0.98 --crash_gamma 0.995
+tri_fearS          aware    fear  2     --cfg chaser/configs/chaser_trinity_v6.yaml --hazard_gamma 0.98 --crash_gamma 0.995
+tri_fearS          aware    fear  3     --cfg chaser/configs/chaser_trinity_v6.yaml --hazard_gamma 0.98 --crash_gamma 0.995
+tri_fearS          aware    fear  4     --cfg chaser/configs/chaser_trinity_v6.yaml --hazard_gamma 0.98 --crash_gamma 0.995
+tri_fearS          aware    fear  5     --cfg chaser/configs/chaser_trinity_v6.yaml --hazard_gamma 0.98 --crash_gamma 0.995
+tri_fearS          aware    fear  6     --cfg chaser/configs/chaser_trinity_v6.yaml --hazard_gamma 0.98 --crash_gamma 0.995
+tri_fearS          aware    fear  7     --cfg chaser/configs/chaser_trinity_v6.yaml --hazard_gamma 0.98 --crash_gamma 0.995
+tri_fearS          aware    fear  8     --cfg chaser/configs/chaser_trinity_v6.yaml --hazard_gamma 0.98 --crash_gamma 0.995
+tri_fearS          aware    fear  9     --cfg chaser/configs/chaser_trinity_v6.yaml --hazard_gamma 0.98 --crash_gamma 0.995

@@ -1,0 +1,70 @@
+# SplitSFork2: SplitSFork with the shortcut gate moved so that, with one-way
+# gates (track.one_way_gates), the shortcut flows into Gate1 the right way.
+# Gate1-Gate7 are copied unchanged from SplitS.yaml.
+#
+# Why (2026-10-30): on SplitSFork, racers through the shortcut crossed Gate1
+# BACKWARDS (96% of passes): the env counted a crossing either way, and its
+# infinite gate plane made the forward loop round Gate1 a crash. With one-way
+# gates a backwards crossing is ignored, so the racer must swing round and
+# enter Gate1 from the south-west, as the standard route does.
+#
+# After Gate6 the standard lap makes a big loop north through Gate7, then
+# turns round into Gate1. Gate8 sits inside that loop, facing west: through
+# it, the racer turns the loop early. Placement (chaser/scripts/
+# design_shortcut.py; layout B, chosen by the user 2026-10-30): shortest
+# paths whose turns are no tighter than 2.5 m radius (the racers' tight turns
+# on the standard loop are ~1.7-2 m), entering and leaving the gates in the
+# directions the racers fly them. Standard 24.3 m Gate6 -> Gate1, shortcut
+# 20.2 m, 4.1 m shorter per lap. Height and tilt: a steady climb from Gate6
+# (1.09 m) to Gate1 (3.48 m) along the shortcut, 6.7 deg (the gate's normal
+# climbs with it).
+#   option 0, Gate7: the standard SplitS lap
+#   option 1, Gate8: the shortcut, a narrow gate
+# The fork merges at Gate1, the first gate (the env wraps the route).
+# Gate8's width can be overridden from the env config (track.fork_width).
+goal_pos: [-1.1, -1.6, 3.6]
+render_offset: [50.0, 50.0, 50.0]
+start_pos:  [-5.0, -4.5, 3.6]
+gates:
+  Gate1:
+    position: [-0.9, -1.27, 3.48]
+    rotation: [1.0, 0, 0, 0.0]
+    scale: [0.604, 0.604, 0.604]
+    uncertainty: [0.0, 0.0, 0.0, 0.0]
+  Gate2:
+    position: [9.09, 6.26, 1.08]
+    rotation: [1.0, 0, 0, 0.0]
+    scale: [0.604, 0.604, 0.604]
+    uncertainty: [0.0, 0.0, 0.0, 0.0]
+  Gate3:
+    position:  [9.27, -3.46, 1.17]
+    rotation: [0.7193, 0, 0, 0.6946]
+    scale: [0.604, 0.604, 0.604]
+    uncertainty: [0.0, 0.0, 0.0, 0.0]
+  Gate4:
+    position: [-4.5, -6.14, 3.4]
+    rotation: [0.0, 0, 0, -1.0]
+    scale: [0.604, 0.604, 0.604]
+    uncertainty: [0.0, 0.0, 0.0, 0.0]
+  Gate5:
+    position: [-4.48, -5.94, 1.05]
+    rotation: [1.0, 0, 0, 0.0]
+    scale: [0.604, 0.604, 0.604]
+    uncertainty: [0.0, 0.0, 0.0, 0.0]
+  Gate6:
+    position: [4.45, -0.8, 1.09]
+    rotation: [0.7193, 0, 0, 0.6946]
+    scale: [0.604, 0.604, 0.604]
+    uncertainty: [0.0, 0.0, 0.0, 0.0]
+  Gate7:
+    position: [-2.65, 6.51, 1.3]
+    rotation: [0.0639, 0, 0, -0.9980]
+    scale: [0.604, 0.604, 0.604]
+    uncertainty: [0.0, 0.0, 0.0, 0.0]
+  Gate8:
+    position: [2.0, 3.25, 1.80]
+    rotation: [0.0, 0.058435, 0.0, 0.998291]   # normal heading -x, climbing 6.7 deg
+    width: 0.8
+fork:
+  options: [Gate7, Gate8]   # option 0 (standard lap), option 1 (shortcut)
+N: 8

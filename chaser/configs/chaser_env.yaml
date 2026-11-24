@@ -1,0 +1,96 @@
+# Chaser racing environment config. This project's OWN copy: the env is given
+# this path directly and never reads flightlib/configs/quadrotor_racing_env.yaml
+# (which other projects share and their scripts edit with sed).
+#
+# Values copied from that shared yaml on 2026-10-15, except rl.ctbr (true here:
+# collective thrust + body rates, as in the multi-agent racing papers we compare
+# with). The parity test overrides everything from the shared yaml anyway.
+
+quadrotor_env:
+  sim_dt: 0.02
+  max_t: 60.0
+
+quadrotor_dynamics:
+  mass: 0.73
+  arm_l: 0.17
+  J: [0.003, 0.003, 0.005]
+  motor_omega_min: 150.0
+  motor_omega_max: 2025.0     # TWR 6.4 (AlphaPilot / Split-S sim drone)
+  motor_tau: 0.01
+  thrust_map: [1.3298253500372892e-06, 0.0038360810526746033, -1.7689986848125325]
+  kappa: 0.01
+  omega_max: [20.0, 20.0, 10.0]  # clamps CTBR body-rate commands only
+
+rl:
+  safety_coeff: 0.1
+  dmax: 3.0
+  omega_coeff: 0.0
+  ctbr: true
+  ctbr_omega_max: 20.0
+  collision_penalty_clip: 20.0
+  # One penalty for EVERY failure ending (gate crash, ground, box exit,
+  # caught), replacing the distance-scaled crash penalty and the catch
+  # penalty. v1 (without it) taught Evaders to dive into the ground or clip
+  # a gate frame (~0.5) rather than be caught (20). 0 = racing-env reward.
+  failure_penalty: 20.0
+  # Bootstrap shaping, annealed toward 0 by the training loop
+  # (gate_pass_bonus floors at --gate_pass_floor).
+  survival_bonus: 0.01
+  gate_pass_bonus: 150.0
+  pos_track_coeff: 2.5e-4
+  vel_track_coeff: 5.0e-5
+  approach_speed: 2.0
+  target_offset_past_gate: 0.3
+  align_coeff: 0.3
+  align_dist: 6.0
+  num_obs_gates: 2
+  # Past-trajectory resets (Song et al. phase 2); the training loop ramps it.
+  past_traj_prob: 0.0
+  past_traj_buffer_size: 5000
+  past_traj_min_gate: 1
+
+track:
+  yaml_path: tracks/SplitS.yaml   # relative to this file
+  circular: true
+  max_laps: 20
+
+world:
+  box: [-50.0, 50.0, -50.0, 50.0, -1.0, 30.0]
+
+# The chaser: moves along the evader's own trail with speed, tangential-,
+# lateral-acceleration and turn-rate limits; caught = touched. The runner's
+# --arm presets set enabled / obs_mode (unaware: off; blind: none; cue; aware:
+# full). Without this block the env is exactly the racing env.
+chaser:
+  enabled: true
+  obs_mode: full           # none | cue | full
+  # Limits at strength 1; strength scales the first three.
+  v_max: 25.0              # m/s
+  a_tan_max: 20.0          # m/s^2
+  a_lat_max: 40.0          # m/s^2
+  omega_max: 10.0          # rad/s
+  tau_v: 0.1
+  trail_spacing: 0.25
+  curv_half_window: 3
+  # Per-episode draws. Calibrated 2026-10-15 (tests/calibrate_chaser.py)
+  # against the reference CTBR SplitS racer: never caught below ~1.35, caught
+  # in ~24 s at 1.4, ~12 s at 1.6, ~6 s at 2.2 (6 m gap, start line).
+  # v4: weak and far Chasers are made common (strength from 0.5, gaps to
+  # 30 m), so the evader also learns to race well when it is safe; v2/v3
+  # Evaders rarely saw that and flew badly whenever the threat was absent.
+  strength_min: 0.5
+  strength_max: 2.2
+  gap_min: 3.0             # trail metres behind the evader at reset
+  gap_max: 30.0
+  release_time: 0.5        # it appears this long after the reset
+  speed_scale: 0.0         # dormant; the training loop wakes it
+  r_catch: 0.5
+  touch_gap_max: 5.0
+  catch_penalty: 20.0      # only used when rl.failure_penalty is 0
+  cue_scale: 3.0           # cue obs = exp(-distance / cue_scale)
+  # Beyond this distance (m) the evader senses nothing of the chaser: a
+  # visible flag and zeroed features (full), 0 (cue). 0 = unlimited (v2
+  # layout). v3 used 15 m and it backfired: on SplitS's hairpins a chaser
+  # 18 m behind along the path is often < 15 m away in a straight line, so it
+  # flickered in and out of view and the evader collapsed. Off since v4.
+  sense_range: 0.0

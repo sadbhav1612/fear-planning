@@ -1,0 +1,52 @@
+{
+  "args": {
+    "arm": "aware",
+    "algo": "ppo",
+    "hazard_gamma": null,
+    "crash_gamma": null,
+    "hazard_lam": null,
+    "long_gamma": null,
+    "hz_coef": 1.0,
+    "crash_budget": null,
+    "lambda_lr": 0.05,
+    "lambda_max_mult": 10.0,
+    "cfg": "chaser/configs/chaser_trinity_v6.yaml",
+    "set": [],
+    "tag": "tri_aware",
+    "seed": 5,
+    "save_root": "chaser/saved",
+    "num_envs": 100,
+    "num_threads": 16,
+    "n_steps": 500,
+    "iters": 4000,
+    "norm_obs": 1,
+    "anneal_start_frac": 0.0,
+    "anneal_end_frac": 0.6,
+    "gate_pass_floor": 50.0,
+    "past_traj_target": 0.4,
+    "past_traj_ramp_start": 0.1,
+    "past_traj_ramp_end": 0.4,
+    "awaken_rate": 0.5,
+    "awaken_updates": 300,
+    "awaken_by_frac": 0.5,
+    "failure_ramp": 0,
+    "ckpt_every": 0
+  },
+  "overrides": {
+    "chaser.enabled": true,
+    "chaser.obs_mode": "full"
+  },
+  "host": "cluster node",
+  "started": "2026-11-03T17:49:22",
+  "chasergym_so": "638783ab674f6fce6b4da1b9d38a0369",
+  "code_md5": {
+    "ppo2.py": "f26de5948a4afe086f0ee35b5581febd",
+    "policies.py": "fcda8f0f802b60a6acc93d2dcde20e45",
+    "distributions.py": "d2554ac7fb1f2bcfd21e260c9a003447",
+    "env_wrapper.py": "bc1f643fbe158429a6ed92f2bb844876",
+    "run_chaser.py": "902ec95ae84dbf079f0d8754e781cae6",
+    "config.py": "8c7b823358b52217af0c4454cc2dd017",
+    "fear_ppo.py": "c4236ba32262a5cfdc222b81b625ab85",
+    "fear_policies.py": "41b687f68d379b0a8c65d1243c0a97cb"
+  }
+}

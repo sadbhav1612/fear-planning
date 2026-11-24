@@ -1,0 +1,263 @@
+{
+  "args": {
+    "run_dir": "chaser/saved/q1_splits_fearM_s6_2026-11-07-10-37-22_29318",
+    "strengths": [
+      0.3,
+      1.2,
+      1.4,
+      1.6,
+      1.8,
+      2.0,
+      2.2,
+      2.6
+    ],
+    "mode": "flying",
+    "gap": 6.0,
+    "release": 0.5,
+    "n": 50,
+    "seconds": 30.0,
+    "seed": 0,
+    "deterministic": 0,
+    "catch": 1,
+    "leash": null,
+    "hazard_gamma": 0.995
+  },
+  "rows": [
+    {
+      "strength": 0.3,
+      "caught": 0.0,
+      "crash": 0.44,
+      "survived": 0.54,
+      "t_catch_q": null,
+      "gates_per_s": 1.10493074833083,
+      "time_alive": 21.722800000000003,
+      "outcomes": {
+        "gate_crash": 22,
+        "survived": 27,
+        "ground": 1
+      }
+    },
+    {
+      "strength": 1.2,
+      "caught": 0.0,
+      "crash": 0.56,
+      "survived": 0.4,
+      "t_catch_q": null,
+      "gates_per_s": 1.1039897836768071,
+      "time_alive": 18.7744,
+      "outcomes": {
+        "gate_crash": 28,
+        "survived": 20,
+        "ground": 2
+      }
+    },
+    {
+      "strength": 1.4,
+      "caught": 0.28,
+      "crash": 0.7,
+      "survived": 0.0,
+      "t_catch_q": [
+        15.184999999999999,
+        16.740000000000002,
+        17.715
+      ],
+      "gates_per_s": 1.0403441470490389,
+      "time_alive": 10.902000000000001,
+      "outcomes": {
+        "box_exit": 1,
+        "gate_crash": 35,
+        "caught": 14
+      }
+    },
+    {
+      "strength": 1.6,
+      "caught": 0.56,
+      "crash": 0.44,
+      "survived": 0.0,
+      "t_catch_q": [
+        7.140000000000001,
+        8.32,
+        9.29
+      ],
+      "gates_per_s": 1.0804387263463648,
+      "time_alive": 6.691599999999999,
+      "outcomes": {
+        "gate_crash": 22,
+        "caught": 28
+      }
+    },
+    {
+      "strength": 1.8,
+      "caught": 0.6,
+      "crash": 0.38,
+      "survived": 0.0,
+      "t_catch_q": [
+        5.32,
+        5.6,
+        6.395
+      ],
+      "gates_per_s": 1.0845306348820563,
+      "time_alive": 4.752,
+      "outcomes": {
+        "ground": 1,
+        "gate_crash": 19,
+        "caught": 30
+      }
+    },
+    {
+      "strength": 2.0,
+      "caught": 0.72,
+      "crash": 0.28,
+      "survived": 0.0,
+      "t_catch_q": [
+        4.375,
+        4.5600000000000005,
+        5.085000000000001
+      ],
+      "gates_per_s": 1.1043252007942912,
+      "time_alive": 4.2024,
+      "outcomes": {
+        "gate_crash": 14,
+        "caught": 36
+      }
+    },
+    {
+      "strength": 2.2,
+      "caught": 0.78,
+      "crash": 0.2,
+      "survived": 0.0,
+      "t_catch_q": [
+        3.3000000000000003,
+        3.84,
+        4.24
+      ],
+      "gates_per_s": 1.098042075779196,
+      "time_alive": 3.4636,
+      "outcomes": {
+        "ground": 1,
+        "gate_crash": 10,
+        "caught": 39
+      }
+    },
+    {
+      "strength": 2.6,
+      "caught": 0.78,
+      "crash": 0.22,
+      "survived": 0.0,
+      "t_catch_q": [
+        2.79,
+        2.86,
+        3.38
+      ],
+      "gates_per_s": 1.0618924153587097,
+      "time_alive": 2.8084000000000002,
+      "outcomes": {
+        "gate_crash": 11,
+        "caught": 39
+      }
+    }
+  ],
+  "risk_vs_gap": [
+    {
+      "gap_lo": 0,
+      "gap_hi": 2.0,
+      "attempts": 94,
+      "crash_prob": 0.1595744680851064,
+      "speed_mean": 15.870668259072811
+    },
+    {
+      "gap_lo": 2,
+      "gap_hi": 4.0,
+      "attempts": 188,
+      "crash_prob": 0.06914893617021277,
+      "speed_mean": 16.656008928380114
+    },
+    {
+      "gap_lo": 4,
+      "gap_hi": 6.0,
+      "attempts": 224,
+      "crash_prob": 0.049107142857142856,
+      "speed_mean": 16.477302891867502
+    },
+    {
+      "gap_lo": 6,
+      "gap_hi": 9.0,
+      "attempts": 358,
+      "crash_prob": 0.0782122905027933,
+      "speed_mean": 15.527530530311543
+    },
+    {
+      "gap_lo": 9,
+      "gap_hi": 12.0,
+      "attempts": 645,
+      "crash_prob": 0.023255813953488372,
+      "speed_mean": 17.277406194228533
+    },
+    {
+      "gap_lo": 12,
+      "gap_hi": 20.0,
+      "attempts": 1182,
+      "crash_prob": 0.03976311336717428,
+      "speed_mean": 16.285796107777887
+    },
+    {
+      "gap_lo": 20,
+      "gap_hi": Infinity,
+      "attempts": 512,
+      "crash_prob": 0.01953125,
+      "speed_mean": 15.575795337557793
+    }
+  ],
+  "fear_calibration": [
+    {
+      "lo": 0,
+      "hi": 0.05,
+      "steps": 14835,
+      "predicted": 0.038379061342131066,
+      "realised": 0.008711044843821245
+    },
+    {
+      "lo": 0.05,
+      "hi": 0.1,
+      "steps": 29265,
+      "predicted": 0.07380293058515487,
+      "realised": 0.05586608310234467
+    },
+    {
+      "lo": 0.1,
+      "hi": 0.2,
+      "steps": 23990,
+      "predicted": 0.1404747120821407,
+      "realised": 0.07816514276022535
+    },
+    {
+      "lo": 0.2,
+      "hi": 0.3,
+      "steps": 12343,
+      "predicted": 0.24790269738344306,
+      "realised": 0.15519745007392635
+    },
+    {
+      "lo": 0.3,
+      "hi": 0.5,
+      "steps": 19338,
+      "predicted": 0.3942524760892471,
+      "realised": 0.24717920918407163
+    },
+    {
+      "lo": 0.5,
+      "hi": 0.7,
+      "steps": 15754,
+      "predicted": 0.5984725901919411,
+      "realised": 0.4142330989933971
+    },
+    {
+      "lo": 0.7,
+      "hi": 1.0,
+      "steps": 13461,
+      "predicted": 0.7962646146405981,
+      "realised": 0.694607978579635
+    }
+  ],
+  "fork_vs_gap": null
+}

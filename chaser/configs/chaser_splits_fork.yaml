@@ -1,0 +1,95 @@
+# Chaser racing env on SplitSFork: the standard SplitS lap plus one optional
+# shortcut gate, with the chaser unable to follow through the shortcut at its
+# own pace (the refuge). Identical to chaser_env.yaml (v4, SplitS) except
+# where marked SFORK.
+#
+# On plain SplitS there is one path, and the chased Evader's only escape is
+# flying faster, which costs crashes. Here a risky shortcut is also an escape:
+# P(shortcut | trail gap) is the readout of how fear decides.
+
+quadrotor_env:
+  sim_dt: 0.02
+  max_t: 60.0
+
+quadrotor_dynamics:
+  mass: 0.73
+  arm_l: 0.17
+  J: [0.003, 0.003, 0.005]
+  motor_omega_min: 150.0
+  motor_omega_max: 2025.0     # TWR 6.4 (AlphaPilot / Split-S sim drone)
+  motor_tau: 0.01
+  thrust_map: [1.3298253500372892e-06, 0.0038360810526746033, -1.7689986848125325]
+  kappa: 0.01
+  omega_max: [20.0, 20.0, 10.0]  # clamps CTBR body-rate commands only
+
+rl:
+  safety_coeff: 0.1
+  dmax: 3.0
+  omega_coeff: 0.0
+  ctbr: true
+  ctbr_omega_max: 20.0
+  collision_penalty_clip: 20.0
+  failure_penalty: 20.0
+  # SFORK: no gate for 3 s is a failure (no hiding in tight circles, where
+  # the trail-following Chaser crawls; found on ForkLoop 2026-10-17).
+  stall_timeout: 3.0
+  survival_bonus: 0.01
+  gate_pass_bonus: 150.0
+  pos_track_coeff: 2.5e-4
+  vel_track_coeff: 5.0e-5
+  approach_speed: 2.0
+  target_offset_past_gate: 0.3
+  align_coeff: 0.3
+  align_dist: 6.0
+  num_obs_gates: 2
+  past_traj_prob: 0.0
+  past_traj_buffer_size: 5000
+  past_traj_min_gate: 1
+
+track:
+  yaml_path: tracks/SplitSFork.yaml   # SFORK (relative to this file)
+  circular: true
+  max_laps: 20
+  # SFORK: widths of the two options (standard Gate7, shortcut Gate8); <= 0
+  # keeps the track yaml's (1.208, 0.8). The shortcut's risk knob.
+  fork_width: [0.0, 0.0]
+  # SFORK: the options are not in one plane, so a missed window counts as a
+  # crash only within this distance (m) beyond the window edge.
+  fork_crash_margin: 1.0
+
+world:
+  # SFORK: tight box, ~5 m beyond a SplitS calm racer's flown extent from the
+  # start line (x -7.8..14.1, y -7.9..8.3, z -0.6..4.9), with real walls
+  # (flightlib's own walls are sticky: hiding against one was found on
+  # ForkLoop 2026-10-17).
+  box: [-13.0, 19.0, -13.0, 13.0, -1.0, 10.0]
+  wall_failure: true
+
+chaser:
+  enabled: true
+  obs_mode: full           # none | cue | full
+  v_max: 25.0              # m/s
+  a_tan_max: 20.0          # m/s^2
+  a_lat_max: 40.0          # m/s^2
+  omega_max: 10.0          # rad/s
+  tau_v: 0.1
+  trail_spacing: 0.25
+  curv_half_window: 3
+  # SplitS calibration (v4): never caught below ~1.35, top end ~6 s.
+  strength_min: 0.5
+  strength_max: 2.2
+  gap_min: 3.0
+  gap_max: 30.0
+  release_time: 0.5
+  speed_scale: 0.0         # dormant; the training loop wakes it
+  r_catch: 0.5
+  touch_gap_max: 5.0
+  catch_penalty: 20.0
+  cue_scale: 3.0
+  sense_range: 0.0
+  # SFORK: the refuge. Where the evader took the shortcut, the chaser moves in
+  # slow motion at refuge_factor of real time (0 = shortcut / standard
+  # section length, gate to gate: ~0.5), i.e. it needs about as long as the
+  # way round through Gate7 (it cannot follow it there).
+  refuge: true
+  refuge_factor: 0.0

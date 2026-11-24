@@ -1,0 +1,32 @@
+chaser: {a_lat_max: 40.0, a_tan_max: 20.0, catch_penalty: 20.0, cue_scale: 3.0, curv_half_window: 3,
+  enabled: true, gap_max: 30.0, gap_min: 3.0, obs_mode: full, omega_max: 10.0, r_catch: 0.5,
+  refuge: true, refuge_factor: 0.0, release_time: 0.5, sense_range: 0.0, speed_scale: 0.0,
+  strength_max: 2.2, strength_min: 0.5, tau_v: 0.1, touch_gap_max: 5.0, trail_spacing: 0.25,
+  v_max: 25.0}
+quadrotor_dynamics:
+  J: [0.003, 0.003, 0.005]
+  arm_l: 0.17
+  kappa: 0.01
+  mass: 0.73
+  motor_omega_max: 2025.0
+  motor_omega_min: 150.0
+  motor_tau: 0.01
+  omega_max: [20.0, 20.0, 10.0]
+  thrust_map: [1.3298253500372892e-06, 0.0038360810526746033, -1.7689986848125325]
+quadrotor_env: {max_t: 60.0, sim_dt: 0.02}
+rl: {align_coeff: 0.3, align_dist: 6.0, approach_speed: 2.0, collision_penalty_clip: 20.0,
+  ctbr: true, ctbr_omega_max: 20.0, dmax: 3.0, failure_penalty: 20.0, gate_pass_bonus: 150.0,
+  num_obs_gates: 2, omega_coeff: 0.001, past_traj_buffer_size: 5000, past_traj_min_gate: 1,
+  past_traj_prob: 0.0, pos_track_coeff: 0.00025, safety_coeff: 0.1, stall_timeout: 3.0,
+  survival_bonus: 0.01, target_offset_past_gate: 0.3, upright_coeff: 0.15, vel_track_coeff: 5e-05}
+track:
+  circular: true
+  fork_crash_margin: 1.0
+  fork_route_p: 0.5
+  fork_width: [0.0, 0.5]
+  max_laps: 20
+  one_way_gates: true
+  yaml_path: chaser/configs/tracks/SplitSFork2.yaml
+world:
+  box: [-13.0, 19.0, -13.0, 13.0, -1.0, 10.0]
+  wall_failure: true

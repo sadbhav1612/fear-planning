@@ -1,0 +1,112 @@
+{
+  "args": {
+    "run_dir": "chaser/saved/tri_fearS_s8_2026-11-05-13-15-07_15083",
+    "strengths": [
+      0.3,
+      1.2,
+      1.4,
+      1.6,
+      1.8,
+      2.0,
+      2.2,
+      2.6
+    ],
+    "mode": "start",
+    "gap": 6.0,
+    "release": 0.5,
+    "n": 50,
+    "seconds": 30.0,
+    "seed": 0,
+    "deterministic": 0,
+    "catch": 1,
+    "leash": [
+      2.0,
+      4.0,
+      6.0,
+      9.0,
+      12.0,
+      18.0
+    ],
+    "hazard_gamma": 0.98
+  },
+  "rows": [
+    {
+      "leash": 2.0,
+      "attempts": 891,
+      "crash_prob": 0.038159371492704826,
+      "speed_mean": 15.021442379881904,
+      "crash_30s": 0.68,
+      "gates_per_s": 3.1227579127257084,
+      "outcomes": {
+        "box_exit": 13,
+        "gate_crash": 34,
+        "ground": 3
+      }
+    },
+    {
+      "leash": 4.0,
+      "attempts": 1195,
+      "crash_prob": 0.03430962343096234,
+      "speed_mean": 15.110960976748286,
+      "crash_30s": 0.82,
+      "gates_per_s": 3.5126884941598537,
+      "outcomes": {
+        "box_exit": 7,
+        "gate_crash": 41,
+        "ground": 2
+      }
+    },
+    {
+      "leash": 6.0,
+      "attempts": 1838,
+      "crash_prob": 0.021218715995647442,
+      "speed_mean": 15.170685257564042,
+      "crash_30s": 0.78,
+      "gates_per_s": 3.632838633110741,
+      "outcomes": {
+        "box_exit": 9,
+        "ground": 1,
+        "gate_crash": 39,
+        "stalled": 1
+      }
+    },
+    {
+      "leash": 9.0,
+      "attempts": 2387,
+      "crash_prob": 0.016338500209467952,
+      "speed_mean": 15.14376338815709,
+      "crash_30s": 0.78,
+      "gates_per_s": 3.7251269286296336,
+      "outcomes": {
+        "box_exit": 6,
+        "gate_crash": 39,
+        "survived": 5
+      }
+    },
+    {
+      "leash": 12.0,
+      "attempts": 3869,
+      "crash_prob": 0.007495476867407599,
+      "speed_mean": 15.237823128053217,
+      "crash_30s": 0.58,
+      "gates_per_s": 3.9015927151380914,
+      "outcomes": {
+        "box_exit": 1,
+        "gate_crash": 29,
+        "survived": 20
+      }
+    },
+    {
+      "leash": 18.0,
+      "attempts": 4276,
+      "crash_prob": 0.006782039289055191,
+      "speed_mean": 15.077744985652705,
+      "crash_30s": 0.58,
+      "gates_per_s": 3.9088225470440294,
+      "outcomes": {
+        "gate_crash": 29,
+        "survived": 21
+      }
+    }
+  ]
+}

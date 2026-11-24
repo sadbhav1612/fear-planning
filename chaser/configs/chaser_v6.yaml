@@ -1,0 +1,104 @@
+# Chaser racing env v6 (2026-10-30): v5 plus two fixes found in the paper's
+# video, marked V6: one-way gates (no crossing a gate backwards) and a body-
+# rate penalty (v5 racers flew upside down 27% of the time, ~10 flips per
+# lap, body rates ~925 deg/s median: nothing penalised them). The penalty's
+# value is set by the v6 pilot (chaser/slurm/campaign_pilot_v6.txt).
+#
+# Chaser racing env v5: the v4 SplitS env (chaser_env.yaml) plus the three
+# loophole fixes found on the fork tracks (2026-10-17), marked V5. This is the
+# env of the 10-seed campaign (2026-10-19): calibrated fear vs anxiety.
+#
+# Why the fixes: flightlib's world-box walls are sticky (a drone can never
+# leave in x/y, so the box-exit failure never fires there), and the trail-
+# following Chaser crawls behind tight zigzags. On ForkLoop, aware PPO Evaders
+# learned to fly to a wall and jiggle against it forever. v4 SplitS Evaders
+# never found it (walls 50 m away), but nothing stopped them.
+
+quadrotor_env:
+  sim_dt: 0.02
+  max_t: 60.0
+
+quadrotor_dynamics:
+  mass: 0.73
+  arm_l: 0.17
+  J: [0.003, 0.003, 0.005]
+  motor_omega_min: 150.0
+  motor_omega_max: 2025.0     # TWR 6.4 (AlphaPilot / Split-S sim drone)
+  motor_tau: 0.01
+  thrust_map: [1.3298253500372892e-06, 0.0038360810526746033, -1.7689986848125325]
+  kappa: 0.01
+  omega_max: [20.0, 20.0, 10.0]  # clamps CTBR body-rate commands only
+
+rl:
+  safety_coeff: 0.1
+  dmax: 3.0
+  # V6: body-rate penalty, -omega_coeff * |w_B|^2 per step (rad/s). 0.001 =
+  # the v6 pilot's pre-declared choice (2026-11-01: the largest tested value
+  # keeping gates/s within 5% and crashes within 5 points of 0; rotation
+  # median 545 -> 373 deg/s; upside-down share barely changed, 25 -> 22%).
+  omega_coeff: 0.001
+  # V6: upright penalty, -upright_coeff * max(0, -cos tilt) per step. PILOT
+  # VALUE PENDING (campaign_pilot_v6b.txt): 0.0 = off until it is chosen.
+  upright_coeff: 0.0
+  ctbr: true
+  ctbr_omega_max: 20.0
+  collision_penalty_clip: 20.0
+  # One penalty for EVERY failure ending (gate crash, ground, box exit,
+  # caught, stalled), replacing the distance-scaled crash penalty and the
+  # catch penalty.
+  failure_penalty: 20.0
+  # V5: no gate for 3 s is a failure (a SplitS racer passes one every ~0.8 s):
+  # no hiding in tight circles where the chaser crawls.
+  stall_timeout: 3.0
+  # Bootstrap shaping, annealed toward 0 by the training loop
+  # (gate_pass_bonus floors at --gate_pass_floor).
+  survival_bonus: 0.01
+  gate_pass_bonus: 150.0
+  pos_track_coeff: 2.5e-4
+  vel_track_coeff: 5.0e-5
+  approach_speed: 2.0
+  target_offset_past_gate: 0.3
+  align_coeff: 0.3
+  align_dist: 6.0
+  num_obs_gates: 2
+  # Past-trajectory resets (Song et al. phase 2); the training loop ramps it.
+  past_traj_prob: 0.0
+  past_traj_buffer_size: 5000
+  past_traj_min_gate: 1
+
+track:
+  yaml_path: tracks/SplitS.yaml   # relative to this file
+  circular: true
+  # V6: a gate counts only when crossed the way the route flies through it.
+  one_way_gates: true
+  max_laps: 20
+
+world:
+  # V5: tight box, ~5 m beyond a SplitS calm racer's flown extent from the
+  # start line (x -7.8..14.1, y -7.9..8.3, z -0.6..4.9), and real walls.
+  box: [-13.0, 19.0, -13.0, 13.0, -1.0, 10.0]
+  wall_failure: true
+
+chaser:
+  enabled: true
+  obs_mode: full           # none | cue | full
+  # Limits at strength 1; strength scales the first three.
+  v_max: 25.0              # m/s
+  a_tan_max: 20.0          # m/s^2
+  a_lat_max: 40.0          # m/s^2
+  omega_max: 10.0          # rad/s
+  tau_v: 0.1
+  trail_spacing: 0.25
+  curv_half_window: 3
+  # v4 calibration (SplitS): never caught below ~1.35, top end ~6 s.
+  strength_min: 0.5
+  strength_max: 2.2
+  gap_min: 3.0             # trail metres behind the evader at reset
+  gap_max: 30.0
+  release_time: 0.5        # it appears this long after the reset
+  speed_scale: 0.0         # dormant; the training loop wakes it
+  r_catch: 0.5
+  touch_gap_max: 5.0
+  catch_penalty: 20.0      # only used when rl.failure_penalty is 0
+  cue_scale: 3.0           # cue obs = exp(-distance / cue_scale)
+  sense_range: 0.0

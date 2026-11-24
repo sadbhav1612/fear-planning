@@ -1,0 +1,4 @@
+chaser/build/
+chaser/build_*/
+__pycache__/
+*.pyc

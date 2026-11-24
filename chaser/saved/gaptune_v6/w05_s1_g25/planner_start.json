@@ -1,0 +1,106 @@
+{
+  "args": {
+    "skills": [
+      "chaser/saved/f6b_w05u0_s1_2026-11-03-14-56-14_5444",
+      "chaser/saved/f6b_w05u0_s1_2026-11-03-14-56-14_5444"
+    ],
+    "policies": [
+      "gap:25"
+    ],
+    "strengths": [
+      0.3,
+      1.2,
+      1.4,
+      1.6
+    ],
+    "mode": "start",
+    "gap": 6.0,
+    "release": 0.5,
+    "n": 50,
+    "seconds": 60.0,
+    "seed": 0,
+    "out": "chaser/saved/gaptune_v6/w05_s1_g25",
+    "calib": null,
+    "resume": false
+  },
+  "rows": [
+    {
+      "strength": 0.3,
+      "time_alive": 38.2744,
+      "caught": 0.0,
+      "crash": 0.54,
+      "gates_per_s": 1.2605064464829694,
+      "outcomes": {
+        "crash": 27,
+        "finish": 23
+      },
+      "fork_visits": 342,
+      "fork_decided": 342,
+      "shortcut_frac": 0.0,
+      "crash_p_short": null,
+      "crash_p_safe": 0.014619883040935672,
+      "caught_p_short": null,
+      "caught_p_safe": 0.0,
+      "policy": "gap:25"
+    },
+    {
+      "strength": 1.2,
+      "time_alive": 38.08560000000001,
+      "caught": 0.0,
+      "crash": 0.58,
+      "gates_per_s": 1.262868783327334,
+      "outcomes": {
+        "crash": 29,
+        "finish": 21
+      },
+      "fork_visits": 341,
+      "fork_decided": 341,
+      "shortcut_frac": 0.12903225806451613,
+      "crash_p_short": 0.022727272727272728,
+      "crash_p_safe": 0.010101010101010102,
+      "caught_p_short": 0.0,
+      "caught_p_safe": 0.0,
+      "policy": "gap:25"
+    },
+    {
+      "strength": 1.4,
+      "time_alive": 32.8396,
+      "caught": 0.0,
+      "crash": 0.7,
+      "gates_per_s": 1.3015500786269896,
+      "outcomes": {
+        "ground": 1,
+        "crash": 34,
+        "finish": 15
+      },
+      "fork_visits": 296,
+      "fork_decided": 296,
+      "shortcut_frac": 0.4560810810810811,
+      "crash_p_short": 0.037037037037037035,
+      "crash_p_safe": 0.031055900621118012,
+      "caught_p_short": 0.0,
+      "caught_p_safe": 0.0,
+      "policy": "gap:25"
+    },
+    {
+      "strength": 1.6,
+      "time_alive": 27.007999999999996,
+      "caught": 0.0,
+      "crash": 0.8,
+      "gates_per_s": 1.3024104678309256,
+      "outcomes": {
+        "crash": 40,
+        "finish": 10
+      },
+      "fork_visits": 251,
+      "fork_decided": 248,
+      "shortcut_frac": 0.8306451612903226,
+      "crash_p_short": 0.04854368932038835,
+      "crash_p_safe": 0.023809523809523808,
+      "caught_p_short": 0.0,
+      "caught_p_safe": 0.0,
+      "policy": "gap:25"
+    }
+  ],
+  "reliability": {}
+}

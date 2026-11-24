@@ -1,0 +1,171 @@
+{
+  "args": {
+    "run_dir": "chaser/saved/sk6_w05_s11_2026-11-05-21-59-27_9253",
+    "strengths": [
+      0.3,
+      1.2,
+      1.4,
+      1.6,
+      1.8,
+      2.0,
+      2.2,
+      2.6
+    ],
+    "mode": "start",
+    "gap": 6.0,
+    "release": 0.5,
+    "n": 50,
+    "seconds": 30.0,
+    "seed": 0,
+    "deterministic": 0,
+    "catch": 1,
+    "leash": [
+      2.0,
+      4.0,
+      6.0,
+      9.0,
+      12.0,
+      18.0
+    ],
+    "hazard_gamma": 0.98
+  },
+  "rows": [
+    {
+      "leash": 2.0,
+      "attempts": 242,
+      "crash_prob": 0.16115702479338842,
+      "speed_mean": 18.01488797132634,
+      "crash_30s": 0.78,
+      "gates_per_s": 1.017037491733675,
+      "outcomes": {
+        "ground": 11,
+        "gate_crash": 39
+      },
+      "fork": {
+        "fork_visits": 16,
+        "fork_decided": 16,
+        "shortcut_frac": 0.5,
+        "crash_p_short": 0.25,
+        "crash_p_safe": 0.5,
+        "caught_p_short": 0.0,
+        "caught_p_safe": 0.0,
+        "caught_at_fork": 0
+      }
+    },
+    {
+      "leash": 4.0,
+      "attempts": 457,
+      "crash_prob": 0.09846827133479212,
+      "speed_mean": 16.9568437643072,
+      "crash_30s": 0.9,
+      "gates_per_s": 1.0827777606548918,
+      "outcomes": {
+        "survived": 1,
+        "ground": 3,
+        "stalled": 1,
+        "gate_crash": 45
+      },
+      "fork": {
+        "fork_visits": 46,
+        "fork_decided": 46,
+        "shortcut_frac": 0.45652173913043476,
+        "crash_p_short": 0.19047619047619047,
+        "crash_p_safe": 0.36,
+        "caught_p_short": 0.0,
+        "caught_p_safe": 0.0,
+        "caught_at_fork": 0
+      }
+    },
+    {
+      "leash": 6.0,
+      "attempts": 655,
+      "crash_prob": 0.059541984732824425,
+      "speed_mean": 16.367978761396337,
+      "crash_30s": 0.78,
+      "gates_per_s": 1.1419297227723277,
+      "outcomes": {
+        "box_exit": 2,
+        "survived": 3,
+        "ground": 6,
+        "gate_crash": 39
+      },
+      "fork": {
+        "fork_visits": 75,
+        "fork_decided": 75,
+        "shortcut_frac": 0.5066666666666667,
+        "crash_p_short": 0.07894736842105263,
+        "crash_p_safe": 0.24324324324324326,
+        "caught_p_short": 0.0,
+        "caught_p_safe": 0.0,
+        "caught_at_fork": 0
+      }
+    },
+    {
+      "leash": 9.0,
+      "attempts": 1001,
+      "crash_prob": 0.026973026973026972,
+      "speed_mean": 15.699128514879591,
+      "crash_30s": 0.54,
+      "gates_per_s": 1.1600451455183731,
+      "outcomes": {
+        "survived": 17,
+        "ground": 6,
+        "gate_crash": 27
+      },
+      "fork": {
+        "fork_visits": 121,
+        "fork_decided": 121,
+        "shortcut_frac": 0.47107438016528924,
+        "crash_p_short": 0.017543859649122806,
+        "crash_p_safe": 0.046875,
+        "caught_p_short": 0.0,
+        "caught_p_safe": 0.0,
+        "caught_at_fork": 0
+      }
+    },
+    {
+      "leash": 12.0,
+      "attempts": 1309,
+      "crash_prob": 0.019862490450725745,
+      "speed_mean": 15.041027081477178,
+      "crash_30s": 0.52,
+      "gates_per_s": 1.2412742122576312,
+      "outcomes": {
+        "survived": 24,
+        "gate_crash": 26
+      },
+      "fork": {
+        "fork_visits": 164,
+        "fork_decided": 164,
+        "shortcut_frac": 0.4878048780487805,
+        "crash_p_short": 0.0875,
+        "crash_p_safe": 0.07142857142857142,
+        "caught_p_short": 0.0,
+        "caught_p_safe": 0.0,
+        "caught_at_fork": 0
+      }
+    },
+    {
+      "leash": 18.0,
+      "attempts": 1531,
+      "crash_prob": 0.012410189418680601,
+      "speed_mean": 14.754276979833861,
+      "crash_30s": 0.38,
+      "gates_per_s": 1.2620221568453391,
+      "outcomes": {
+        "survived": 31,
+        "gate_crash": 19
+      },
+      "fork": {
+        "fork_visits": 191,
+        "fork_decided": 191,
+        "shortcut_frac": 0.46596858638743455,
+        "crash_p_short": 0.02247191011235955,
+        "crash_p_safe": 0.0196078431372549,
+        "caught_p_short": 0.0,
+        "caught_p_safe": 0.0,
+        "caught_at_fork": 0
+      }
+    }
+  ]
+}

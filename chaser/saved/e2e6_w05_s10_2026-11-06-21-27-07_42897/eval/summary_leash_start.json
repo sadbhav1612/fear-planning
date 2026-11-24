@@ -1,0 +1,173 @@
+{
+  "args": {
+    "run_dir": "chaser/saved/e2e6_w05_s10_2026-11-06-21-27-07_42897",
+    "strengths": [
+      0.3,
+      1.2,
+      1.4,
+      1.6,
+      1.8,
+      2.0,
+      2.2,
+      2.6
+    ],
+    "mode": "start",
+    "gap": 6.0,
+    "release": 0.5,
+    "n": 50,
+    "seconds": 30.0,
+    "seed": 0,
+    "deterministic": 0,
+    "catch": 1,
+    "leash": [
+      2.0,
+      4.0,
+      6.0,
+      9.0,
+      12.0,
+      18.0
+    ],
+    "hazard_gamma": 0.98
+  },
+  "rows": [
+    {
+      "leash": 2.0,
+      "attempts": 151,
+      "crash_prob": 0.2980132450331126,
+      "speed_mean": 22.054007662842604,
+      "crash_30s": 0.9,
+      "gates_per_s": 0.9402107927372207,
+      "outcomes": {
+        "box_exit": 4,
+        "ground": 1,
+        "gate_crash": 45
+      },
+      "fork": {
+        "fork_visits": 3,
+        "fork_decided": 1,
+        "shortcut_frac": 0.0,
+        "crash_p_short": null,
+        "crash_p_safe": 1.0,
+        "caught_p_short": null,
+        "caught_p_safe": 0.0,
+        "caught_at_fork": 0
+      }
+    },
+    {
+      "leash": 4.0,
+      "attempts": 221,
+      "crash_prob": 0.2171945701357466,
+      "speed_mean": 21.649133535531853,
+      "crash_30s": 0.96,
+      "gates_per_s": 0.966339730812066,
+      "outcomes": {
+        "ground": 2,
+        "gate_crash": 48
+      },
+      "fork": {
+        "fork_visits": 9,
+        "fork_decided": 8,
+        "shortcut_frac": 0.0,
+        "crash_p_short": null,
+        "crash_p_safe": 0.5,
+        "caught_p_short": null,
+        "caught_p_safe": 0.0,
+        "caught_at_fork": 0
+      }
+    },
+    {
+      "leash": 6.0,
+      "attempts": 316,
+      "crash_prob": 0.1518987341772152,
+      "speed_mean": 20.599580455429948,
+      "crash_30s": 0.96,
+      "gates_per_s": 0.9641248507581459,
+      "outcomes": {
+        "box_exit": 1,
+        "ground": 1,
+        "gate_crash": 48
+      },
+      "fork": {
+        "fork_visits": 28,
+        "fork_decided": 26,
+        "shortcut_frac": 0.0,
+        "crash_p_short": null,
+        "crash_p_safe": 0.34615384615384615,
+        "caught_p_short": null,
+        "caught_p_safe": 0.0,
+        "caught_at_fork": 0
+      }
+    },
+    {
+      "leash": 9.0,
+      "attempts": 587,
+      "crash_prob": 0.07666098807495741,
+      "speed_mean": 18.742443388527864,
+      "crash_30s": 0.9,
+      "gates_per_s": 1.060042609547135,
+      "outcomes": {
+        "box_exit": 1,
+        "survived": 4,
+        "gate_crash": 45
+      },
+      "fork": {
+        "fork_visits": 67,
+        "fork_decided": 66,
+        "shortcut_frac": 0.0,
+        "crash_p_short": null,
+        "crash_p_safe": 0.15151515151515152,
+        "caught_p_short": null,
+        "caught_p_safe": 0.0,
+        "caught_at_fork": 0
+      }
+    },
+    {
+      "leash": 12.0,
+      "attempts": 715,
+      "crash_prob": 0.05314685314685315,
+      "speed_mean": 17.944251205871154,
+      "crash_30s": 0.76,
+      "gates_per_s": 1.1229867581264512,
+      "outcomes": {
+        "box_exit": 1,
+        "ground": 1,
+        "survived": 10,
+        "gate_crash": 38
+      },
+      "fork": {
+        "fork_visits": 82,
+        "fork_decided": 82,
+        "shortcut_frac": 0.0,
+        "crash_p_short": null,
+        "crash_p_safe": 0.10975609756097561,
+        "caught_p_short": null,
+        "caught_p_safe": 0.0,
+        "caught_at_fork": 0
+      }
+    },
+    {
+      "leash": 18.0,
+      "attempts": 1061,
+      "crash_prob": 0.024505183788878417,
+      "speed_mean": 16.863533601572108,
+      "crash_30s": 0.52,
+      "gates_per_s": 1.1176559052313237,
+      "outcomes": {
+        "box_exit": 1,
+        "ground": 2,
+        "survived": 21,
+        "gate_crash": 26
+      },
+      "fork": {
+        "fork_visits": 131,
+        "fork_decided": 131,
+        "shortcut_frac": 0.0,
+        "crash_p_short": null,
+        "crash_p_safe": 0.015267175572519083,
+        "caught_p_short": null,
+        "caught_p_safe": 0.0,
+        "caught_at_fork": 0
+      }
+    }
+  ]
+}

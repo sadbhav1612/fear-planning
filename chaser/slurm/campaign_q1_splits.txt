@@ -1,0 +1,65 @@
+# Q1 on Split-S, the main study (2026-11-02): all five arms, seeds 0-9 fixed
+# a priori, the same for every arm.
+#   unaware  never chased in training (calm racer)
+#   blind    chased, senses nothing
+#   aware    chased, observes the chaser, plain PPO
+#   fearS    aware + fear critic, hazard 0.98, crash 0.995
+#   fearM    aware + fear critic, hazard 0.995, crash 0.995
+# Env v6: chaser_v6.yaml.
+# Upright penalty 0 (chaser_v6.yaml as is): the round-two pilot (627873,
+# p6u_*, flight_stats seed 3000, 2 seeds, strength 0.3) found no value that
+# passes the pre-declared rule (gates/s >= 1.14 and crashed <= 55%):
+# 0.05 1.13 / 57%, 0.15 1.18 / 56%, 0.5 1.13 / 63%; reference p6_b10
+# 1.20 / 50% (reproduced exactly).
+# 50 cells = 17 packed tasks (--array=0-16). Results: pack_results.sh q1_splits
+# tag                arm      algo  seed  [extra args]
+q1_splits_unaware  unaware  ppo   0     --cfg chaser/configs/chaser_v6.yaml
+q1_splits_unaware  unaware  ppo   1     --cfg chaser/configs/chaser_v6.yaml
+q1_splits_unaware  unaware  ppo   2     --cfg chaser/configs/chaser_v6.yaml
+q1_splits_unaware  unaware  ppo   3     --cfg chaser/configs/chaser_v6.yaml
+q1_splits_unaware  unaware  ppo   4     --cfg chaser/configs/chaser_v6.yaml
+q1_splits_unaware  unaware  ppo   5     --cfg chaser/configs/chaser_v6.yaml
+q1_splits_unaware  unaware  ppo   6     --cfg chaser/configs/chaser_v6.yaml
+q1_splits_unaware  unaware  ppo   7     --cfg chaser/configs/chaser_v6.yaml
+q1_splits_unaware  unaware  ppo   8     --cfg chaser/configs/chaser_v6.yaml
+q1_splits_unaware  unaware  ppo   9     --cfg chaser/configs/chaser_v6.yaml
+q1_splits_blind    blind    ppo   0     --cfg chaser/configs/chaser_v6.yaml
+q1_splits_blind    blind    ppo   1     --cfg chaser/configs/chaser_v6.yaml
+q1_splits_blind    blind    ppo   2     --cfg chaser/configs/chaser_v6.yaml
+q1_splits_blind    blind    ppo   3     --cfg chaser/configs/chaser_v6.yaml
+q1_splits_blind    blind    ppo   4     --cfg chaser/configs/chaser_v6.yaml
+q1_splits_blind    blind    ppo   5     --cfg chaser/configs/chaser_v6.yaml
+q1_splits_blind    blind    ppo   6     --cfg chaser/configs/chaser_v6.yaml
+q1_splits_blind    blind    ppo   7     --cfg chaser/configs/chaser_v6.yaml
+q1_splits_blind    blind    ppo   8     --cfg chaser/configs/chaser_v6.yaml
+q1_splits_blind    blind    ppo   9     --cfg chaser/configs/chaser_v6.yaml
+q1_splits_aware    aware    ppo   0     --cfg chaser/configs/chaser_v6.yaml
+q1_splits_aware    aware    ppo   1     --cfg chaser/configs/chaser_v6.yaml
+q1_splits_aware    aware    ppo   2     --cfg chaser/configs/chaser_v6.yaml
+q1_splits_aware    aware    ppo   3     --cfg chaser/configs/chaser_v6.yaml
+q1_splits_aware    aware    ppo   4     --cfg chaser/configs/chaser_v6.yaml
+q1_splits_aware    aware    ppo   5     --cfg chaser/configs/chaser_v6.yaml
+q1_splits_aware    aware    ppo   6     --cfg chaser/configs/chaser_v6.yaml
+q1_splits_aware    aware    ppo   7     --cfg chaser/configs/chaser_v6.yaml
+q1_splits_aware    aware    ppo   8     --cfg chaser/configs/chaser_v6.yaml
+q1_splits_aware    aware    ppo   9     --cfg chaser/configs/chaser_v6.yaml
+q1_splits_fearS    aware    fear  0     --cfg chaser/configs/chaser_v6.yaml --hazard_gamma 0.98 --crash_gamma 0.995
+q1_splits_fearS    aware    fear  1     --cfg chaser/configs/chaser_v6.yaml --hazard_gamma 0.98 --crash_gamma 0.995
+q1_splits_fearS    aware    fear  2     --cfg chaser/configs/chaser_v6.yaml --hazard_gamma 0.98 --crash_gamma 0.995
+q1_splits_fearS    aware    fear  3     --cfg chaser/configs/chaser_v6.yaml --hazard_gamma 0.98 --crash_gamma 0.995
+q1_splits_fearS    aware    fear  4     --cfg chaser/configs/chaser_v6.yaml --hazard_gamma 0.98 --crash_gamma 0.995
+q1_splits_fearS    aware    fear  5     --cfg chaser/configs/chaser_v6.yaml --hazard_gamma 0.98 --crash_gamma 0.995
+q1_splits_fearS    aware    fear  6     --cfg chaser/configs/chaser_v6.yaml --hazard_gamma 0.98 --crash_gamma 0.995
+q1_splits_fearS    aware    fear  7     --cfg chaser/configs/chaser_v6.yaml --hazard_gamma 0.98 --crash_gamma 0.995
+q1_splits_fearS    aware    fear  8     --cfg chaser/configs/chaser_v6.yaml --hazard_gamma 0.98 --crash_gamma 0.995
+q1_splits_fearS    aware    fear  9     --cfg chaser/configs/chaser_v6.yaml --hazard_gamma 0.98 --crash_gamma 0.995
+q1_splits_fearM    aware    fear  0     --cfg chaser/configs/chaser_v6.yaml --hazard_gamma 0.995 --crash_gamma 0.995
+q1_splits_fearM    aware    fear  1     --cfg chaser/configs/chaser_v6.yaml --hazard_gamma 0.995 --crash_gamma 0.995
+q1_splits_fearM    aware    fear  2     --cfg chaser/configs/chaser_v6.yaml --hazard_gamma 0.995 --crash_gamma 0.995
+q1_splits_fearM    aware    fear  3     --cfg chaser/configs/chaser_v6.yaml --hazard_gamma 0.995 --crash_gamma 0.995
+q1_splits_fearM    aware    fear  4     --cfg chaser/configs/chaser_v6.yaml --hazard_gamma 0.995 --crash_gamma 0.995
+q1_splits_fearM    aware    fear  5     --cfg chaser/configs/chaser_v6.yaml --hazard_gamma 0.995 --crash_gamma 0.995
+q1_splits_fearM    aware    fear  6     --cfg chaser/configs/chaser_v6.yaml --hazard_gamma 0.995 --crash_gamma 0.995
+q1_splits_fearM    aware    fear  7     --cfg chaser/configs/chaser_v6.yaml --hazard_gamma 0.995 --crash_gamma 0.995
+q1_splits_fearM    aware    fear  8     --cfg chaser/configs/chaser_v6.yaml --hazard_gamma 0.995 --crash_gamma 0.995
+q1_splits_fearM    aware    fear  9     --cfg chaser/configs/chaser_v6.yaml --hazard_gamma 0.995 --crash_gamma 0.995
