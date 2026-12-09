@@ -45,6 +45,8 @@ def failure_risk(hazards):
 
 
 SHORT, LONG = (0, 1), (2, 3)  # hazard columns: [crash, capture] per horizon
+# One failure cause only (an ablation): the long-horizon crash or capture head.
+LONG_CRASH, LONG_TAG = (2,), (3,)
 
 
 class FearPlanner:
@@ -71,7 +73,10 @@ class FearPlanner:
         if H.shape[-1] <= max(self.heads):
             raise ValueError(f'hazard heads {self.heads} asked, the skill has '
                              f'{H.shape[-1]} (long heads need run_chaser --long_gamma)')
-        risk = failure_risk(H[..., self.heads])
+        sel = H[..., self.heads]
+        # Two heads: the failure risk is their sum; one head (an ablation
+        # that ignores the other cause): that head alone.
+        risk = failure_risk(sel) if sel.shape[-1] == 2 else np.minimum(1.0, sel[..., 0])
         if self.calib is not None:
             risk = apply_calibration(risk, self.calib)
         return V, H, risk
